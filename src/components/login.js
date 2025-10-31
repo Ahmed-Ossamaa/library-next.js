@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { authClient } from '@/lib/auth-client';
 import Image from 'next/image';
+import { FaGithub } from "react-icons/fa";
 
 export default function LoginPage() {
     const [user, setUser] = useState  (null);
@@ -66,7 +67,7 @@ export default function LoginPage() {
                             onClick={handleSignIn}
                             className="w-full flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white py-2 rounded-lg"
                         >
-                            <Image src="/github-mark-white.svg" alt="GitHub" width={20} height={20} />
+                            <FaGithub />   
                             Sign in with GitHub
                         </button>
                     </>
