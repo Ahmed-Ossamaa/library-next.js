@@ -1,12 +1,16 @@
 import feedbacks from "@/feedback";
 
 
-export function GET(req) {
+export function GET(req) { // gett all and get by id 
     const { searchParams } = new URL(req.url);
     const bookId = searchParams.get("bookId");
 
-    const filtered = feedbacks.filter(fb => fb.bookId === bookId);
-    return new Response(JSON.stringify(filtered), { status: 200 });
+    if (bookId) {
+        const filtered = feedbacks.filter(fb => fb.bookId.toString() === bookId.toString());
+        return new Response(JSON.stringify(filtered), { status: 200 });
+    }
+
+    return new Response(JSON.stringify(feedbacks), { status: 200 });
 }
 
 export async function POST(req) {

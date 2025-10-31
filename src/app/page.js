@@ -4,7 +4,6 @@ export default async function Home() {
   const res = await fetch('https://68fa0e72ef8b2e621e7e98ec.mockapi.io/api/books', {
     next: { revalidate: 1800 }
   })
-
   const data = await res.json()
   const books = <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
     {data?.map((book) => (

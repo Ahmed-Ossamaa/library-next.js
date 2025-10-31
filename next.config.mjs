@@ -18,6 +18,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "dummyjson.com",
       },
+      {
+        protocol: "https",
+        hostname: "avatars.githubusercontent.com",
+      }
     ],
   },
   reactCompiler: true,

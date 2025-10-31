@@ -11,13 +11,19 @@ export const metadata = {
 
 export default async function LibraryPage() {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/books`, {
-       next: { revalidate: 3600 }
+        next: { revalidate: 3600 }
     });
     const books = await res.json();
 
     return (
         <div className="p-8">
-            <h1 className="text-2xl font-bold mb-6">Book Library</h1>
+            <div className="flex flex-row items-center justify-between">
+                <h1 className="text-2xl font-bold mb-6">Book Library</h1>
+                <Link href="/feedbacks" className="ml-auto bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+                <button>All Feedbacks</button>
+                </Link>
+
+            </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 {books.map((book) => (
