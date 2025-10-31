@@ -22,7 +22,7 @@ export default function LoginPage() {
         try {
             await authClient.signIn.social({
                 provider: 'github',
-                callbackURL: 'http://localhost:3000/library',
+                callbackURL: 'https://library-next-js.vercel.app/library',
             });
             
         } catch (err) {
